@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artyom Motorykin</title>
+<meta name="claude:search" content="A personal portfolio website set around a 3D Art Deco skyscraper at night, with a steel crown of stacked arches and a needle spire. As visitors scroll or press the floor buttons, the camera glides slowly down the lit tower from the tip of its spire to the street, and each project card appears beside a different floor. It looks like a cinematic night city scene with glowing windows, triangular crown lights and a skyline of lit buildings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#eef0fa;--dim:#b3b8da;--gold:#ffd27a;--glass:rgba(12,14,38,.8)}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;color-scheme:dark;background:linear-gradient(#03041a,#11133d 60%,#3a2a5a) fixed;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+h1,h2{font-family:"Josefin Sans",system-ui,sans-serif;line-height:1.05;margin:0}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:-1}
+#loading{position:fixed;left:50%;bottom:24px;translate:-50% 0;font-size:13px;color:var(--dim);z-index:2}
+
+.hero{min-height:100vh;display:grid;place-content:center;text-align:center;padding:80px 20px 40px}
+.hero h1{font-family:Limelight,serif;font-weight:400;font-size:clamp(44px,8vw,88px);letter-spacing:.02em;text-shadow:0 0 30px rgba(255,210,122,.35),0 4px 30px rgba(0,0,0,.6)}
+.hero p{max-width:34em;margin:18px auto 0;color:#d9dcf3;font-size:18px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,210,122,.4);color:var(--ink);text-decoration:none;font-weight:600;background:rgba(10,12,34,.55)}
+.btn.main{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cue{margin-top:44px;color:var(--dim);font-size:14px}
+.cue b{display:block;margin:8px auto 0;width:2px;height:40px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(.2);transform-origin:top}60%{transform:scaleY(1)}100%{opacity:0}}
+
+.floor{min-height:110vh;display:flex;align-items:center;padding:40px 4vw 40px calc(4vw + 96px)}
+.card{width:min(420px,32vw);padding:22px;border-radius:16px;background:var(--glass);border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.R{margin-left:auto}
+.fl{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.card h2{font-size:clamp(26px,3vw,34px)}
+.card p{margin:10px 0 0;color:#d6d9ee}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(255,210,122,.1);color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-weight:600;font-size:15px}
+.links a{min-height:44px;display:inline-flex;align-items:center}
+.note{font-size:13px;color:var(--dim);margin-top:6px}
+.shot{border-radius:10px;overflow:hidden;margin:-4px -4px 16px;border:1px solid rgba(255,255,255,.12);background:#101330}
+.shot img{display:block;width:100%;height:220px;object-fit:cover;object-position:50% 62%}
+.shot svg{display:block;width:100%;height:auto}
+.se{padding:16px;background:linear-gradient(#f8f6ef,#ecebe4);color:#1d1f33}
+.se .q{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:15px}
+.se .q i{width:12px;height:12px;border:2px solid #555;border-radius:50%;flex:none}
+.se .r{margin-top:12px}.se .r b{display:block;color:#2a3aa8;font-size:14px}
+.se .r div{display:flex;align-items:center;gap:8px;font-size:13px;color:#555}
+.se .r s{height:6px;border-radius:3px;background:#e0a43a;text-decoration:none}
+.ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:16px;background:#121538}
+.ag div{padding:10px;border-radius:8px;background:#1f2456;font-size:14px;text-align:center;border:1px solid #343a7a}
+.ag .boss{grid-column:1/-1;background:var(--gold);color:#1a1530;font-weight:600;border:0}
+.term{padding:14px 16px;background:#06080f;font:13px/1.7 ui-monospace,Menlo,monospace;color:#8ef0a8}
+.term .w{color:#ffb35c}.term .x{color:#ff6b6b}
+.more{display:grid;gap:10px;margin-top:14px}
+.more a{display:block;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.05);text-decoration:none;color:var(--ink);border:1px solid rgba(255,255,255,.08)}
+.more a:hover{border-color:rgba(255,210,122,.4)}
+.more b{display:block;font-family:"Josefin Sans",sans-serif;font-size:18px}.more span{font-size:14px;color:var(--dim)}
+.skills{display:grid;gap:12px;margin-top:14px}.skills div{font-size:15px;color:#d6d9ee}.skills strong{color:var(--ink);display:block;font-size:14px}
+footer{text-align:center;color:var(--dim);font-size:14px;padding:40px 20px;background:rgba(8,7,18,.92)}
+
+#lift{position:fixed;left:14px;top:50%;translate:0 -50%;z-index:5;padding:10px;border-radius:14px;background:rgba(8,9,26,.78);
+  border:1px solid rgba(255,210,122,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;gap:2px;width:84px}
+#lift .now{padding:2px 4px 8px;font-size:12px;line-height:1.3;color:var(--dim);border-bottom:1px solid rgba(255,255,255,.08)}
+#lift .now b{display:block;font-family:Limelight,serif;font-weight:400;font-size:22px;color:var(--gold);line-height:1.1}
+#lift button{font:inherit;font-size:14px;justify-content:center;color:var(--dim);background:none;border:0;border-radius:8px;min-height:30px;padding:0 8px;text-align:left;cursor:pointer;display:flex;gap:8px;align-items:center}
+#lift button i{font-style:normal;color:var(--gold);font-weight:600}
+#lift button:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+#lift button.on{background:rgba(255,210,122,.14);color:var(--ink)}
+#lift button:focus-visible{outline:2px solid var(--gold)}
+#lift .arrows{display:none}
+.js .card{opacity:0;transform:translateY(24px);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .card.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .floor{min-height:140vh;padding:40px 14px;align-items:flex-end}
+  .floor:nth-of-type(odd){align-items:flex-start}
+  .card{width:100%;max-width:520px;margin:0 auto}
+  #lift{right:10px;top:auto;bottom:10px;translate:none;width:auto;grid-template-columns:auto auto;align-items:center;padding:6px}
+  #lift .list{display:none}
+  #lift .now{border:0;padding:2px 8px}#lift .now b{font-size:18px}
+  #lift{left:auto}
+  #lift .arrows{display:flex;flex-direction:column;gap:4px}
+  #lift .arrows button{min-height:40px;min-width:44px;justify-content:center;background:rgba(255,255,255,.06);font-size:16px;color:var(--gold)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue b{animation:none}.js .card{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="loading">Lighting up the city…</div>
+
+<header class="hero" data-y="360" data-floor="Sky" data-name="Above the city">
+  <h1>Artyom Motorykin</h1>
+  <p>Computing student at Queen's University. I build search engines, worlds run by AI agents, and home security labs. Ride down the tower to see each project.</p>
+  <div class="btns">
+    <a class="btn main" href="#peak">Start at the top</a>
+    <a class="btn" href="https://github.com/WebProgremmer1">GitHub</a>
+    <a class="btn" href="#lobby">Contact</a>
+  </div>
+  <div class="cue">Scroll down the tower<b></b></div>
+</header>
+
+<main>
+  <section class="floor" id="peak" data-y="298" data-floor="77" data-name="Search Engine">
+    <article class="card R">
+      <div class="shot se" aria-label="Illustration of the search page">
+        <div class="q"><i></i>boolean retrieval AND ranking</div>
+        <div class="r"><b>Introduction to Information Retrieval, ch. 1</b><div><s style="width:72%"></s>tf-idf 0.91</div></div>
+        <div class="r"><b>Term weighting and the vector space model</b><div><s style="width:54%"></s>tf-idf 0.68</div></div>
+        <div class="r"><b>Index construction</b><div><s style="width:31%"></s>tf-idf 0.39</div></div>
+      </div>
+      <div class="fl">The spire</div>
+      <h2>TF-IDF Search Engine</h2>
+      <p>A full-stack search engine with TF-IDF scoring written from scratch in Python. Documents live in a SQL database, queries support Boolean AND / OR, and results are ranked so the best matches come first. A React interface sits on top, and the whole app is deployed on AWS.</p>
+      <div class="tags"><span>Python</span><span>SQL</span><span>React</span><span>AWS</span></div>
+      <div class="links"><a href="https://github.com/WebProgremmer1/Search-Engine">Code on GitHub</a></div>
+      <div class="note">The search page above is an illustration.</div>
+    </article>
+  </section>
+
+  <section class="floor" data-y="246" data-floor="71" data-name="AI Civilization">
+    <article class="card L">
+      <div class="shot"><img src="images/civilization.jpg" alt="Isometric snowy village with houses, paths and villagers on day 483 of the simulation" loading="lazy"></div>
+      <div class="fl">Floor 71, the steel crown</div>
+      <h2>AI Virtual Civilization</h2>
+      <p>A village simulation where AI-driven residents gather wood, trade, share a pantry, vote on rules, form friendships and feuds, and survive winters and storms. It has a live 3D village view and a dashboard with a relationship map.</p>
+      <div class="tags"><span>Python</span><span>LLM agents</span><span>JavaScript</span><span>Simulation</span></div>
+      <div class="links"><a href="https://github.com/WebProgremmer1/AI_AGENT_WORLD">Code on GitHub</a></div>
+    </article>
+  </section>
+
+  <section class="floor" data-y="200" data-floor="61" data-name="Multi-Agent System">
+    <article class="card R">
+      <div class="shot ag" aria-label="Diagram of the agent team">
+        <div class="boss">Orchestrator: CLAUDE.md, skills, hooks</div>
+        <div>Backend agent</div><div>Dashboard agent</div><div>Visual QA agent</div><div>Review agent</div>
+      </div>
+      <div class="fl">Floor 61, the eagles</div>
+      <h2>Multi-Agent AI Development System</h2>
+      <p>The team that built the civilization: five specialized Claude subagents with backend, dashboard, visual-QA and review roles. Context comes from a CLAUDE.md file and custom skills, and hooks plus permission rules limit each agent's commands and files on a least-privilege basis.</p>
+      <div class="tags"><span>Claude Code</span><span>Anthropic API</span><span>Hooks</span><span>Code review</span></div>
+      <div class="links"><a href="https://github.com/WebProgremmer1/AI_AGENT_WORLD">See the result</a></div>
+    </article>
+  </section>
+
+  <section class="floor" data-y="160" data-floor="50" data-name="Navigation App">
+    <article class="card L">
+      <div class="shot" aria-label="Illustration of a route home on a map">
+        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#e9efe6"/>
+          <g stroke="#fff" stroke-width="14"><path d="M0 60H400M0 140H400M80 0V200M200 0V200M320 0V200"/></g>
+          <rect x="210" y="70" width="100" height="60" fill="#c9dcc0"/>
+          <path d="M40 160 L80 140 L200 140 L200 60 L320 60" fill="none" stroke="#3b6fe0" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>
+          <circle cx="40" cy="160" r="9" fill="#3b6fe0" stroke="#fff" stroke-width="3"/>
+          <path d="M320 34l20 16v20h-40V50z" fill="#e0533b"/><rect x="314" y="58" width="12" height="12" fill="#fff"/>
+          <text x="346" y="44" font-size="14" font-family="Inter,sans-serif" fill="#333">Home</text></svg>
+      </div>
+      <div class="fl">Floor 50</div>
+      <h2>Memory-Loss Navigation App</h2>
+      <p>A navigation app that helps people with memory loss find their way home and stay on route. I built the React front end and the Python logic behind navigation, used Supabase for data, and connected Google Maps for routing and location, keeping the API keys secure.</p>
+      <div class="tags"><span>React</span><span>Python</span><span>Supabase</span><span>Google Maps</span></div>
+      <div class="note">The map above is an illustration.</div>
+    </article>
+  </section>
+
+  <section class="floor" data-y="116" data-floor="35" data-name="Security Lab">
+    <article class="card R">
+      <div class="shot term" aria-label="Illustration of a traffic log">
+        <div>capture started on eth0</div>
+        <div>10.0.0.12 → 93.184.216.34 tls ok</div>
+        <div class="w">attachment hash checked against threat intel</div>
+        <div class="x">10.0.0.31 → unknown host :4444 flagged</div>
+        <div>honeypot ssh login attempt logged</div>
+      </div>
+      <div class="fl">Floor 35</div>
+      <h2>Home SOC, Threat Detection and Honeypot</h2>
+      <p>A home security operations lab for practising phishing analysis, network investigation and threat detection. I capture traffic in Wireshark to spot suspicious connections, check file hashes and phishing indicators against threat-intelligence sources, and run a honeypot to apply Security+ ideas to real attacks.</p>
+      <div class="tags"><span>Wireshark</span><span>Threat intel</span><span>Linux</span><span>Security+</span></div>
+      <div class="links"><a href="https://github.com/WebProgremmer1/Home-SOC-Threat-Detection-System">SOC lab</a><a href="https://github.com/WebProgremmer1/Honeypot">Honeypot</a></div>
+      <div class="note">The log above is an illustration.</div>
+    </article>
+  </section>
+
+  <section class="floor" data-y="80" data-floor="22" data-name="Savannah Rivals">
+    <article class="card L">
+      <div class="shot" aria-label="Illustration of a savannah at sunset">
+        <svg viewBox="0 0 400 200"><defs><linearGradient id="sv" x2="0" y2="1"><stop offset="0" stop-color="#f7a24b"/><stop offset=".7" stop-color="#f6d27b"/></linearGradient></defs>
+          <rect width="400" height="200" fill="url(#sv)"/><circle cx="300" cy="110" r="42" fill="#fff1c4"/>
+          <path d="M0 150Q100 130 200 148T400 140V200H0z" fill="#b98a3e"/><path d="M0 170Q120 158 240 172T400 166V200H0z" fill="#8b6a2c"/>
+          <path d="M92 150V100" stroke="#3b2a17" stroke-width="5"/><ellipse cx="92" cy="96" rx="52" ry="10" fill="#3b2a17"/>
+          <path d="M160 176c18-10 48-10 62-2 8 4 18 3 26-2-6 10-20 12-30 9-16 4-40 6-58-5z" fill="#3b2a17"/>
+          <path d="M330 60l10 6 10-6" stroke="#3b2a17" stroke-width="3" fill="none"/></svg>
+      </div>
+      <div class="fl">Floor 22</div>
+      <h2>Savannah Rivals</h2>
+      <p>A Three.js survival game where you play a savannah monitor lizard: hunt insects, dodge eagles, and battle a friend in local split-screen PvP.</p>
+      <div class="tags"><span>JavaScript</span><span>Three.js</span><span>3D game</span></div>
+      <div class="note">The repository is private for now.</div>
+    </article>
+  </section>
+
+  <section class="floor" data-y="44" data-floor="10" data-name="More Projects">
+    <article class="card R">
+      <div class="fl">Floors 1 to 10</div>
+      <h2>More projects</h2>
+      <p>Smaller builds from learning Java, Python and networking.</p>
+      <div class="more" id="more"></div>
+    </article>
+  </section>
+
+  <section class="floor" data-y="18" data-floor="3" data-name="Skills">
+    <article class="card L">
+      <div class="fl">Floor 3</div>
+      <h2>Skills and certifications</h2>
+      <div class="skills">
+        <div><strong>Languages</strong>Python, Java, C, SQL, JavaScript (React)</div>
+        <div><strong>Tools</strong>AWS, Claude Code, Wireshark, Flipper Zero, Linux, Windows security</div>
+        <div><strong>Security practice</strong>Threat detection, phishing analysis, incident response, vulnerability management</div>
+        <div><strong>Certifications</strong>CompTIA Security+ (2026) · AWS Cloud Technical Essentials (2026) · Claude Code in Action, Anthropic (2026)</div>
+        <div><strong>Spoken</strong>English, Russian, French</div>
+      </div>
+    </article>
+  </section>
+
+  <section class="floor" id="lobby" data-y="6" data-floor="L" data-name="Lobby">
+    <article class="card R">
+      <div class="fl">Lobby</div>
+      <h2>Say hello</h2>
+      <p>I'm a Bachelor of Computing student at Queen's University (Kingston, ON) looking for internships in software, AI and security.</p>
+      <div class="links">
+        <a href="mailto:artem.motorykin768@gmail.com">artem.motorykin768@gmail.com</a>
+        <a href="https://github.com/WebProgremmer1">github.com/WebProgremmer1</a>
+      </div>
+    </article>
+  </section>
+</main>
+<footer>Built by Artyom Motorykin · Kingston, ON</footer>
+
+<nav id="lift" aria-label="Floors">
+  <div class="now" aria-live="polite"><span id="liftName">Above the city</span><b id="liftNum">Sky</b></div>
+  <div class="list" id="liftList"></div>
+  <div class="arrows"><button id="up" aria-label="Previous floor">▲</button><button id="down" aria-label="Next floor">▼</button></div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+document.documentElement.classList.add('js');
+const more=[
+  ['Tower Defence','Java game with new towers and enemies','Tower-Defence-New-Adition'],
+  ['Poker Quicksort','Quicksort shown with playing cards','Poker-Game-'],
+  ['Blackjack','Card game in Java','Blackjack'],
+  ['Library App','My first serious Java project','library_app'],
+  ['HTTP Web Server','Server that answers in a different language on each port','HTTP-WEB-SERVER'],
+  ['SQL Database','Practice with schema design and queries','SQL_DATABASE']
+];
+document.getElementById('more').innerHTML=more.map(([t,d,r])=>`<a href="https://github.com/WebProgremmer1/${r}"><b>${t}</b><span>${d}</span></a>`).join('');
+
+const ln=document.getElementById('liftName'),lv=document.getElementById('liftNum');
+const stops=[...document.querySelectorAll('[data-floor]')];
+const label=f=>f;
+const list=document.getElementById('liftList');
+list.innerHTML=stops.map((s,i)=>`<button data-i="${i}" title="${s.dataset.name}" aria-label="${s.dataset.name}"><i>${/^\d+$/.test(s.dataset.floor)?s.dataset.floor:s.dataset.floor[0]}</i></button>`).join('');
+const btns=[...list.children];
+let cur=0;
+// smooth, unhurried scrolling
+const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lenis=(!reduceM&&window.Lenis)?new Lenis({lerp:.06,wheelMultiplier:.7,touchMultiplier:1.1,smoothWheel:true}):null;
+window.__lenis=lenis;
+function go(i){
+  i=Math.max(0,Math.min(stops.length-1,i));const el=stops[i];
+  const y=el.offsetTop+el.offsetHeight/2-innerHeight/2;
+  if(lenis)lenis.scrollTo(Math.max(0,y),{duration:3.2,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2});else scrollTo({top:y,behavior:reduceM?'auto':'smooth'});
+}
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+document.getElementById('up').onclick=()=>go(cur-1);
+document.getElementById('down').onclick=()=>go(cur+1);
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();go(stops.indexOf(t))}}));
+addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowDown'||e.key==='PageDown'||(e.key===' '&&!e.shiftKey)){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowUp'||e.key==='PageUp'||(e.key===' '&&e.shiftKey)){e.preventDefault();go(cur-1)}
+});
+function loop(t){lenis?.raf(t);window.__frame?.(t);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+const fo=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;const f=e.target.dataset.floor;
+  cur=stops.indexOf(e.target);ln.textContent=e.target.dataset.name;lv.textContent=label(f);
+  btns.forEach((b,i)=>b.classList.toggle('on',i===cur));
+}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('[data-floor]').forEach(f=>fo.observe(f));
+}
+</script>
+
+<script>
+{
+const loading=document.getElementById('loading');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+function start(){
+  const T=THREE,cv=document.getElementById('gl');
+  let R;
+  try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){loading.textContent='';return}
+  R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
+  const S=new T.Scene(),C=new T.PerspectiveCamera(45,1,1,6000);
+  S.fog=new T.FogExp2(0x241d4a,0.0017);
+
+  // sky gradient
+  const bg=document.createElement('canvas');bg.width=2;bg.height=256;
+  {const g=bg.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#02031a');gr.addColorStop(.55,'#0e1040');gr.addColorStop(.85,'#251d4c');gr.addColorStop(1,'#3d2a55');g.fillStyle=gr;g.fillRect(0,0,2,256)}
+  // world-space sky dome so the horizon melts into the fog
+  {
+    const g=new T.SphereGeometry(3200,32,24),p=g.attributes.position,col=[],top=new T.Color(0x02031a),mid=new T.Color(0x0e1040),hor=new T.Color(0x241d4a);
+    for(let i=0;i<p.count;i++){const y=p.getY(i)/3200,c=y<0?hor.clone():y<.25?hor.clone().lerp(mid,y/.25):mid.clone().lerp(top,Math.min(1,(y-.25)/.6));col.push(c.r,c.g,c.b)}
+    g.setAttribute('color',new T.Float32BufferAttribute(col,3));
+    S.add(new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide,fog:false,depthWrite:false})));
+  }
+
+  const aniso=R.capabilities.getMaxAnisotropy();
+  const tex=(c,rep=true)=>{const t=new T.CanvasTexture(c);if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=aniso;return t};
+  const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+
+  // window facade: limestone piers, paired windows, aluminium spandrels
+  const UW=2.3,VH=3.7,COLS=24,ROWS=64,CW=16,CH=12;
+  function facade(lit,seed,pier,span){
+    const r=rnd(seed),W=COLS*CW,H=ROWS*CH,a=canvas(W,H),b=canvas(W,H),g=a.getContext('2d'),e=b.getContext('2d');
+    g.fillStyle=span;g.fillRect(0,0,W,H);e.fillStyle='#000';e.fillRect(0,0,W,H);
+    for(let j=0;j<ROWS;j++){
+      const busy=r(),cool=r()<.25;
+      g.fillStyle='rgba(255,255,255,.05)';g.fillRect(0,j*CH+10,W,1);
+      for(let i=0;i<COLS;i++)for(const dx of [5,10.5]){
+        const x=i*CW+dx,y=j*CH+2;
+        if(r()<lit*(.25+busy*1.5)){
+          const c=cool?`rgb(${200+r()*30|0},${222+r()*20|0},255)`:`rgb(255,${205+r()*40|0},${130+r()*60|0})`;
+          g.fillStyle=c;g.fillRect(x,y,4,7);e.globalAlpha=.45+r()*.55;e.fillStyle=c;e.fillRect(x,y,4,7);e.globalAlpha=1;
+        }else{const v=18+r()*14|0;g.fillStyle=`rgb(${v},${v+4},${v+30})`;g.fillRect(x,y,4,7)}
+      }
+    }
+    for(let i=0;i<COLS;i++){g.fillStyle=pier;g.fillRect(i*CW,0,4,H);g.fillStyle='rgba(255,255,255,.08)';g.fillRect(i*CW,0,1,H)}
+    return [tex(a),tex(b)];
+  }
+  // a box whose windows keep a real-world size
+  function box(w,h,d,x,y0,z,r){
+    const g=new T.BoxGeometry(w,h,d),uv=g.attributes.uv,ou=r?Math.floor(r()*COLS)/COLS:0,ov=r?Math.floor(r()*ROWS)/ROWS:0;
+    for(let f=0;f<6;f++)for(let k=0;k<4;k++){
+      const i=f*4+k;
+      if(f===2||f===3){uv.setXY(i,1/(COLS*CW),.5);continue}
+      const span=f<2?d:w;
+      uv.setXY(i,uv.getX(i)*span/(UW*COLS)+ou,uv.getY(i)*h/(VH*ROWS)+ov);
+    }
+    g.translate(x,y0+h/2,z);return g;
+  }
+  function merge(geos){
+    let pos=[],nor=[],uv=[],idx=[],o=0;
+    for(const g of geos){
+      pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);uv.push(...g.attributes.uv.array);
+      for(const i of g.index.array)idx.push(i+o);o+=g.attributes.position.count;g.dispose();
+    }
+    const m=new T.BufferGeometry();
+    m.setAttribute('position',new T.Float32BufferAttribute(pos,3));m.setAttribute('normal',new T.Float32BufferAttribute(nor,3));
+    m.setAttribute('uv',new T.Float32BufferAttribute(uv,2));m.setIndex(idx);return m;
+  }
+  function glowTex(){const c=canvas(128,128),g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
+    gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return tex(c,false)}
+  const GLOW=glowTex();
+  const sprite=(color,scale,op,x,y,z,fog=true)=>{const s=new T.Sprite(new T.SpriteMaterial({map:GLOW,color,transparent:true,opacity:op,blending:T.AdditiveBlending,depthWrite:false,fog}));s.scale.set(scale,scale,1);s.position.set(x,y,z);S.add(s);return s};
+  function ribs(light,dark){const c=canvas(16,4),g=c.getContext('2d');g.fillStyle=light;g.fillRect(0,0,16,4);g.fillStyle=dark;g.fillRect(11,0,5,4);return tex(c)}
+
+  // ---------- the tower (Chrysler-style) ----------
+  const TOP=316;
+  const [tm,te]=facade(.26,11,'#c3c3d2','#23263a');
+  const towerMat=new T.MeshStandardMaterial({map:tm,emissive:0xffffff,emissiveMap:te,roughness:.85,metalness:.05});
+  const steel=new T.MeshStandardMaterial({color:0xc9cfe6,roughness:.28,metalness:.75,emissive:0x2a2e4a});
+  const tg=[];
+  // base and lower setbacks
+  const tiers=[[60,50,0,20],[52,44,20,30],[46,38,30,46]];
+  tiers.forEach(([w,d,a,b],i)=>tg.push(box(w,b-a,d,0,a,0,rnd(i+5))));
+  // main shaft with notched corners (two crossed slabs)
+  tg.push(box(36,150,26,0,46,0,rnd(21)),box(26,150,36,0,46,0,rnd(22)));
+  // upper shaft above the eagles
+  tg.push(box(30,16,22,0,196,0,rnd(23)),box(22,16,30,0,196,0,rnd(24)));
+  S.add(new T.Mesh(merge(tg),towerMat));
+  // dark brick bands on the shaft corners
+  const band=new T.MeshStandardMaterial({color:0x2c2f44,roughness:.9});
+  for(const [sx,sz] of [[1,1],[1,-1],[-1,1],[-1,-1]]){const m=new T.Mesh(new T.BoxGeometry(5.2,150,5.2),band);m.position.set(sx*15.4,121,sz*15.4);S.add(m)}
+  // stone trim on each setback
+  const stone=new T.MeshStandardMaterial({color:0xb9b9c9,roughness:.9});
+  for(const [w,d,a,b] of [...tiers,[36,36,0,196],[30,30,0,212]]){const m=new T.Mesh(new T.BoxGeometry(w+.8,.8,d+.8),stone);m.position.y=b;S.add(m)}
+  // radiator-cap ornaments on the 31st-floor corners
+  for(const [sx,sz] of [[1,1],[1,-1],[-1,1],[-1,-1]]){
+    const g=new T.Group();
+    const wing=new T.Mesh(new T.BoxGeometry(7,1.6,.5),steel);wing.position.x=3;g.add(wing);
+    const cap=new T.Mesh(new T.SphereGeometry(1.2,16,10),steel);g.add(cap);
+    g.position.set(sx*21,47.5,sz*17);g.rotation.y=Math.atan2(-sz,sx);S.add(g);
+  }
+  // steel eagle gargoyles on the 61st-floor corners, leaning out diagonally
+  for(const [sx,sz] of [[1,1],[1,-1],[-1,1],[-1,-1]]){
+    const g=new T.Group();
+    const neck=new T.Mesh(new T.BoxGeometry(9,1.6,2),steel);neck.position.x=4.5;g.add(neck);
+    const head=new T.Mesh(new T.ConeGeometry(1.4,3.6,8),steel);head.rotation.z=-Math.PI/2;head.position.x=10.2;g.add(head);
+    const wing=new T.Mesh(new T.BoxGeometry(4,.5,6),steel);wing.position.x=3;g.add(wing);
+    g.position.set(sx*12,197,sz*12);g.rotation.y=Math.atan2(-sz,sx);g.rotation.z=.18;S.add(g);
+  }
+  // crown: seven stacked steel arches with sunburst triangle windows
+  function sunburst(){
+    const W=512,H=512,a=canvas(W,H),g=a.getContext('2d');
+    // shape spans x -w/2..w/2, y 0..(rect + w/2); canvas maps the same box
+    const cx=W/2,cy=H*.5,R=W/2;
+    const gr=g.createLinearGradient(0,0,W,0);gr.addColorStop(0,'#8e95b4');gr.addColorStop(.5,'#eef1fb');gr.addColorStop(1,'#8e95b4');
+    g.fillStyle=gr;g.fillRect(0,0,W,H);
+    // vertical steel ribs below the arch
+    g.fillStyle='rgba(40,44,70,.55)';for(let x=0;x<W;x+=32)g.fillRect(x,cy,4,H-cy);
+    for(let k=0;k<4;k++){
+      const ro=R*(.98-k*.2),ri=ro-R*.13,n=13-k*2;
+      g.fillStyle='#3a3f60';g.beginPath();g.arc(cx,cy,ro,Math.PI,0);g.arc(cx,cy,ri,0,Math.PI,true);g.fill();
+      for(let i=0;i<n;i++){
+        const t0=Math.PI+(i+.12)/n*Math.PI,t1=Math.PI+(i+.88)/n*Math.PI,tm=(t0+t1)/2;
+        g.fillStyle=`rgb(255,${238+k*4},${200+k*12})`;g.beginPath();
+        g.moveTo(cx+Math.cos(t0)*ri,cy+Math.sin(t0)*ri);g.lineTo(cx+Math.cos(t1)*ri,cy+Math.sin(t1)*ri);g.lineTo(cx+Math.cos(tm)*(ro-2),cy+Math.sin(tm)*(ro-2));g.fill();
+      }
+    }
+    const t=tex(a,false);t.flipY=false;return t;
+  }
+  const SUN=sunburst();
+  const capMat=new T.MeshBasicMaterial({map:SUN});
+  for(let i=0;i<7;i++){
+    const w=28-i*3.4,rect=4,y0=212+i*8.4,R0=w/2;
+    const sh=new T.Shape();sh.moveTo(-R0,0);sh.lineTo(R0,0);sh.lineTo(R0,rect);sh.absarc(0,rect,R0,0,Math.PI,false);sh.lineTo(-R0,0);
+    // map the canvas onto the arch face: canvas middle line = top of the straight part
+    const g=new T.ExtrudeGeometry(sh,{depth:w,bevelEnabled:false,curveSegments:28});
+    const uv=g.attributes.uv,pos=g.attributes.position;
+    for(let k=0;k<uv.count;k++){const x=pos.getX(k),y=pos.getY(k);uv.setXY(k,(x+R0)/w,.5-(y-rect)/w)}
+    g.translate(0,0,-w/2);
+    for(const rot of [0,Math.PI/2]){
+      const m=new T.Mesh(g,[capMat,steel]);m.position.y=y0;m.rotation.y=rot;S.add(m);
+    }
+  }
+  sprite(0xeef0ff,110,.38,0,246,0);
+  // the needle spire
+  const spire=new T.Mesh(new T.CylinderGeometry(.08,3.2,44,4),steel);spire.rotation.y=Math.PI/4;spire.position.y=294;S.add(spire);
+  const tip=new T.MeshBasicMaterial({color:0xff3a3a});
+  const beaconMat=tip;
+  const beacon=new T.Mesh(new T.SphereGeometry(.6,12,10),tip);beacon.position.y=TOP+.4;S.add(beacon);
+  const bglow=sprite(0xff3030,20,.9,0,TOP+.4,0);
+  const blight=new T.PointLight(0xff3030,1.6,60);blight.position.y=TOP;S.add(blight);
+  // red aircraft lights on the setback corners
+  const warn=[];
+  for(const [w,d,y] of [[36,36,196.6],[30,30,212.6],[46,38,46.6]])for(const [sx,sz] of [[1,1],[1,-1],[-1,1],[-1,-1]])warn.push(sprite(0xff2a2a,5,.8,sx*w/2,y,sz*d/2));
+  // floodlights on the 61st-floor roof washing the crown
+  for(const [sx,sz] of [[1,1],[1,-1],[-1,1],[-1,-1]]){
+    const sp=new T.SpotLight(0xf4f6ff,2.4,110,.6,.6,1.2);sp.position.set(sx*16,213,sz*16);sp.target.position.set(sx*3,250,sz*3);S.add(sp,sp.target);
+  }
+  // warm city glow climbing the shaft from the street
+  for(const [x,z] of [[0,90],[90,0],[0,-90],[-90,0]]){
+    const sp=new T.SpotLight(0xffb070,1.6,260,.45,.8,1.4);sp.position.set(x,2,z);sp.target.position.set(0,90,0);S.add(sp,sp.target);
+  }
+  // lobby: glowing doors and canopy facing the street (+z)
+  const door=new T.Mesh(new T.PlaneGeometry(14,10),new T.MeshBasicMaterial({color:0xffd58a}));door.position.set(0,5,25.05);S.add(door);
+  const canopy=new T.Mesh(new T.BoxGeometry(22,1,4),new T.MeshStandardMaterial({color:0xcfb98a,emissive:0x4a3a1a,roughness:.5,metalness:.4}));canopy.position.set(0,11,27);S.add(canopy);
+  sprite(0xffc070,40,.55,0,6,29);
+
+  // ---------- the city ----------
+  const [cm,ce]=facade(.14,77,'#3a3d58','#151729');
+  const r=rnd(99),geos=[];
+  for(let gx=-8;gx<=8;gx++)for(let gz=-8;gz<=8;gz++){
+    if(!gx&&!gz)continue;
+    const cx=gx*64,cz=gz*64,dist=Math.hypot(cx,cz);
+    for(const [ox,oz] of [[-14,-14],[14,-14],[-14,14],[14,14]]){
+      if(r()<.1||Math.hypot(cx+ox,cz+oz)<215)continue;
+      const w=14+r()*12,d=14+r()*12;
+      let h=8+Math.pow(r(),2.2)*150*Math.max(.3,1-dist/650);
+      if(r()<.03)h+=70;
+      geos.push(box(w,h,d,cx+ox,0,cz+oz,r));
+      if(h>60&&r()<.4)geos.push(box(w*.6,h*.15,d*.6,cx+ox,h,cz+oz,r));
+    }
+  }
+  S.add(new T.Mesh(merge(geos),new T.MeshLambertMaterial({map:cm,emissive:0xffffff,emissiveMap:ce,color:0x9a9ab8})));
+  const ground=new T.Mesh(new T.PlaneGeometry(5000,5000),new T.MeshLambertMaterial({color:0x0d0b1c}));ground.rotation.x=-Math.PI/2;S.add(ground);
+  // street lamps along every road
+  const lp=[];
+  for(let k=-8;k<=8;k++){const c=k*64+32;for(let t=-544;t<=544;t+=11){lp.push(c-4,1.5,t,c+4,1.5,t,t,1.5,c-4,t,1.5,c+4)}}
+  const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lp,3));
+  S.add(new T.Points(lg,new T.PointsMaterial({color:0xffc27a,size:3.2,map:GLOW,transparent:true,depthWrite:false,blending:T.AdditiveBlending})));
+
+  // stars and moon
+  const sp=[],rs=rnd(3);
+  for(let i=0;i<2200;i++){const a=rs()*Math.PI*2,e=.08+rs()*1.4,R0=2600;sp.push(Math.cos(a)*Math.cos(e)*R0,Math.sin(e)*R0,Math.sin(a)*Math.cos(e)*R0)}
+  const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(sp,3));
+  S.add(new T.Points(sg,new T.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,fog:false,transparent:true,opacity:.85})));
+  const moon=new T.Mesh(new T.SphereGeometry(60,32,16),new T.MeshBasicMaterial({color:0xf6eed2,fog:false}));moon.position.set(-1100,1050,-1900);S.add(moon);
+  sprite(0xcfd6ff,600,.35,-1100,1050,-1900,false);
+
+  // lights
+  S.add(new T.AmbientLight(0x5a64a8,.55));
+  S.add(new T.HemisphereLight(0x50509a,0x2a1830,.45));
+  const moonLight=new T.DirectionalLight(0xb4bcff,.55);moonLight.position.set(-1100,1050,-1900);S.add(moonLight);
+  const uplight=new T.PointLight(0xff9a50,1.1,220);uplight.position.set(0,4,60);S.add(uplight);
+
+  // ---------- camera follows the scroll ----------
+  const marks=[...document.querySelectorAll('[data-y]')];
+  function targetY(){
+    const mid=scrollY+innerHeight/2;
+    const pts=marks.map(s=>[s.offsetTop+s.offsetHeight/2,+s.dataset.y]);
+    if(mid<=pts[0][0])return pts[0][1];
+    for(let i=0;i<pts.length-1;i++)if(mid<=pts[i+1][0]){const [a,ya]=pts[i],[b,yb]=pts[i+1],t=(mid-a)/(b-a);return ya+(yb-ya)*(t*t*(3-2*t))}
+    return pts[pts.length-1][1];
+  }
+  let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+  function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
+  size();addEventListener('resize',size);
+  let cy=targetY(),ca=null,cr=null;
+  window.__frame=t=>{
+    const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),prog=Math.min(1,scrollY/max);
+    const ty=targetY();cy+=(ty-cy)*(reduce?1:.045);
+    const ta=(prog-1)*Math.PI*.7+(reduce?0:mx*.12+Math.sin(t/11000)*.03);
+    ca=ca===null?ta:ca+(ta-ca)*.035;
+    let rad=cy>TOP?72+(cy-TOP)*1.1:66+(TOP-cy)*.34;
+    if(C.aspect<1)rad*=Math.min(2.4,.95/C.aspect);
+    cr=cr===null?rad:cr+(rad-cr)*.045;
+    C.position.set(Math.sin(ca)*cr,cy+6+cr*.07,Math.cos(ca)*cr);
+    C.lookAt(0,cy-(cy>TOP?18:2),0);
+    const on=reduce||Math.sin(t/260)>-.2,slow=reduce||Math.sin(t/900)>0;
+    beaconMat.color.setHex(on?0xff3a3a:0x551010);bglow.material.opacity=on?.9:.15;blight.intensity=on?2:.2;
+    for(const w of warn)w.material.opacity=slow?.8:.1;
+    R.render(S,C);
+  };
+  loading.remove();
+}
+if(window.THREE)start();else loading.textContent='';
+}
+</script>
+</body>
+</html>
